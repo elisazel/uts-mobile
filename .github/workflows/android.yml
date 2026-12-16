@@ -1,0 +1,32 @@
+name: UangKos checks and APK
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm test
+      - run: npm install --ignore-scripts
+      - run: npm run test:ui
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.9'}
+      - run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
+      - run: gradle :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :bankdemo:assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UangKos-and-BankDemo-debug-APK
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            bankdemo/build/outputs/apk/debug/*.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Android-test-reports
+          path: |
+            app/build/reports/tests/
+            app/build/reports/lint-results-debug.html

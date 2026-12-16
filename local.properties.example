@@ -1,0 +1,8 @@
+# Android Studio writes sdk.dir automatically. Do not commit local.properties.
+# sdk.dir=/path/to/Android/sdk
+# Debug-only local AI service. Emulator 10.0.2.2 reaches the host loopback.
+ai.debugBaseUrl=http://10.0.2.2:8787
+# Set this to the same LOCAL_AI_TOKEN value in the server .env file.
+ai.clientToken=
+# Release requires an explicitly configured HTTPS service; blank disables AI requests.
+ai.releaseBaseUrl=

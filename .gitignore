@@ -1,0 +1,14 @@
+.gradle/
+**/build/
+local.properties
+.env
+.env.*
+!.env.example
+node_modules/
+artifacts/
+.DS_Store
+.superpowers/
+*.log
+*.jks
+*.keystore
+*.part

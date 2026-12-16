@@ -1,0 +1,14 @@
+[
+ {"text":"Pembayaran Rp25.000 di Kantin Kampus berhasil.","amount":25000},
+ {"text":"Pembayaran Rp25000 di Kantin Kampus berhasil.","amount":25000},
+ {"text":"Pembayaran Rp25.000,00 di Kantin Kampus berhasil. Ref: DEMO-1","amount":25000},
+ {"text":"Pembayaran Rp0 di Kantin berhasil.","amount":null},
+ {"text":"Pembayaran Rp25.00 di Kantin berhasil.","amount":null},
+ {"text":"Pembayaran Rp25.000 di Kantin gagal.","amount":null},
+ {"text":"Transfer Rp25.000 berhasil.","amount":null},
+ {"text":"OTP 123456 untuk pembayaran Rp25.000","amount":null},
+ {"text":"Pembayaran Rp25.000 di OTP 123456 berhasil.","amount":null},
+ {"text":"Promo: hemat Rp25.000 hari ini","amount":null},
+ {"text":"Pembayaran Rp999.999.999.999.999 di Kantin berhasil.","amount":null},
+ {"text":"Pembayaran Rp25.000 di Kantin berhasil. Saldo Rp975.000","amount":null}
+]
