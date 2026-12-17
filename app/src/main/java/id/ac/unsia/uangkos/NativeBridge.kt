@@ -56,7 +56,8 @@ class NativeBridge(private val activity:MainActivity,private val repository:Repo
                 require(isCurrent()){"Permintaan dibatalkan."}
                 val data=if(kind=="rate")network.rate(isCurrent).also {repository.cacheRate(it,databaseGeneration)}else network.analyze(JSONObject(raw),isCurrent)
                 result.put("ok",true).put("data",data)
-            }catch(e:Exception){result.put("ok",false).put("error",if(e is java.io.IOException)"Jaringan tidak tersedia atau layanan terlalu lama merespons." else e.message?.take(350)?:"Layanan tidak tersedia.")}
+            }catch(e:Exception){android.util.Log.e("UangKosNet", "request failed", e)
+            result.put("ok",false).put("error",if(e is java.io.IOException)"Jaringan tidak tersedia atau layanan terlalu lama merespons." else e.message?.take(350)?:"Layanan tidak tersedia.")}
             synchronized(requestLock){if(isCurrent())requests[id]=result}
         }
         id

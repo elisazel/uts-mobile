@@ -69,7 +69,11 @@ class MainActivity:Activity() {
         }
         val filter=IntentFilter(BankNotificationListener.ACTION_CHANGED)
         if(Build.VERSION.SDK_INT>=33)registerReceiver(receiver,filter,Context.RECEIVER_NOT_EXPORTED)
-        else @Suppress("DEPRECATION") registerReceiver(receiver,filter)
+        else {
+            @Suppress("DEPRECATION")
+            @SuppressLint("UnspecifiedRegisterReceiverFlag")
+            registerReceiver(receiver,filter)
+        }
         receiverRegistered=true
         webView.loadUrl("https://app.uangkos.local/index.html")
         container.requestApplyInsets()

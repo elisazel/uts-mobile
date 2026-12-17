@@ -34,7 +34,7 @@ class Repository(
         override fun onUpgrade(db:SQLiteDatabase,oldVersion:Int,newVersion:Int) {
             error("Migrasi database diperlukan; data tidak dihapus otomatis.")
         }
-    }.apply { setWriteAheadLogging(true) }
+    }.apply { setWriteAheadLoggingEnabled(true) }
     private fun db()=helper.writableDatabase
     private fun finance(database:SQLiteDatabase):Pair<Long,JSONObject> = database.rawQuery("SELECT revision,body FROM finance WHERE id=1",null).use { c->check(c.moveToFirst());c.getLong(0) to JSONObject(c.getString(1)) }
     private fun notification(database:SQLiteDatabase):JSONObject=database.rawQuery("SELECT body FROM settings WHERE id=1",null).use { c->check(c.moveToFirst());JSONObject(c.getString(0)) }

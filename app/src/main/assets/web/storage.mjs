@@ -42,7 +42,7 @@ export class NativeStore {
  reset(){return this.call('reset');}
  simulate(){return this.call('openSimulator');}
  openAccess(){return this.call('openAccess');}
- async network(kind,body={}){const id=this.call('startRequest',kind,JSON.stringify(body));const deadline=Date.now()+30000;while(Date.now()<deadline){await new Promise(r=>setTimeout(r,150));const result=this.call('pollRequest',id);if(result.status==='done'){if(!result.ok)throw Error(result.error);return result.data;}}throw Error('Layanan terlalu lama merespons. Silakan coba lagi.');}
+ async network(kind,body={}){const id=this.call('startRequest',kind,JSON.stringify(body));const deadline=Date.now()+40000;while(Date.now()<deadline){await new Promise(r=>setTimeout(r,150));const result=this.call('pollRequest',id);if(result.status==='done'){if(!result.ok)throw Error(result.error);return result.data;}}throw Error('Layanan terlalu lama merespons. Silakan coba lagi.');}
  rate(){return this.network('rate');}
  analyze(payload,consent){return this.network('analyze',{consent,payload});}
 }

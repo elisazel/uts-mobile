@@ -31,7 +31,7 @@ class NetworkClient {
         active.add(connection)
         try {
             require(isCurrent()){"Permintaan dibatalkan."}
-            connection.connectTimeout=8000;connection.readTimeout=20000;connection.instanceFollowRedirects=false
+            connection.connectTimeout=8000;connection.readTimeout=35000;connection.instanceFollowRedirects=false
             connection.setRequestProperty("Accept","application/json")
             if(token!=null)connection.setRequestProperty("Authorization","Bearer $token")
             if(body!=null){val bytes=body.toString().toByteArray(Charsets.UTF_8);require(bytes.size<=16384){"Ringkasan terlalu besar."};connection.requestMethod="POST";connection.doOutput=true;connection.setRequestProperty("Content-Type","application/json");connection.setFixedLengthStreamingMode(bytes.size);require(isCurrent()){"Permintaan dibatalkan."};connection.outputStream.use {require(isCurrent()){"Permintaan dibatalkan."};it.write(bytes)}}
